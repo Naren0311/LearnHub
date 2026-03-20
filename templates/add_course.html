@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Course – LearnHub</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="admin-page">
+  <nav class="navbar">
+    <div class="logo">🔑 Admin Panel</div>
+    <div class="nav-links">
+      <a href="/admin/dashboard" class="btn btn-outline">← Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="page-container">
+    <div class="card-box">
+      <h1>🚀 Course Content Creator</h1>
+      <p class="subtitle">Define course details, then add weeks, videos, and quiz questions.</p>
+
+      <!-- Step Indicator -->
+      <div class="steps">
+        <div class="step active" id="step1Ind"><div class="step-num">1</div><span>Course Details</span></div>
+        <div class="step-line"></div>
+        <div class="step" id="step2Ind"><div class="step-num">2</div><span>Weeks & Quizzes</span></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="step1">
+        <div class="form-group"><label>Course Name</label><input type="text" id="courseName" placeholder="e.g. Python for Beginners" class="form-input"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Author Name</label><input type="text" id="authorName" placeholder="Instructor name" class="form-input"/></div>
+          <div class="form-group"><label>Author Image URL</label><input type="text" id="authorImage" placeholder="https://..." class="form-input"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Domain</label><input type="text" id="domainName" placeholder="e.g. Programming" class="form-input"/></div>
+          <div class="form-group"><label>Number of Weeks</label><input type="number" id="weeksCount" value="1" min="1" max="52" class="form-input"/></div>
+        </div>
+        <div class="form-group"><label>Course Description</label><textarea id="aboutCourse" placeholder="Describe your course..." class="form-input" rows="3"></textarea></div>
+        <button class="btn btn-primary" id="createCourseBtn" onclick="createCourse()">Create Course & Proceed →</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="step2" style="display:none">
+        <h2>Define Weeks & Questions</h2>
+        <div id="weeksContainer"></div>
+        <button class="btn btn-primary btn-full" onclick="submitWeeks()">✅ Upload Weeks & Questions</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/add_course.js"></script>
+</body>
+</html>

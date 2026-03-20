@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Courses – LearnHub</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <style>
+    /* ── NAVBAR ── */
+    .navbar { display:flex; justify-content:space-between; align-items:center; padding:14px 32px; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
+    .logo { font-size:20px; font-weight:800; color:#4f46e5; }
+    .nav-right { display:flex; gap:10px; align-items:center; }
+
+    /* ── MOTIVATION BANNER ── */
+    .motivation-banner {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #2563eb);
+      border-radius: 16px; padding: 20px 28px; margin: 24px 0 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      box-shadow: 0 8px 32px rgba(79,70,229,0.25); flex-wrap: wrap;
+    }
+    .motivation-left { flex: 1; }
+    .motivation-left .quote { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.5; }
+    .motivation-left .author { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 5px; }
+    .motivation-right { display:flex; gap:10px; flex-wrap:wrap; }
+    .btn-nav { padding:10px 18px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; border:none; transition:all .2s; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-focus-mode { background:rgba(255,255,255,0.15); color:#fff; border:1.5px solid rgba(255,255,255,0.3); }
+    .btn-focus-mode:hover { background:rgba(255,255,255,0.25); }
+    .btn-progress { background:#fff; color:#4f46e5; }
+    .btn-progress:hover { background:#ede9fe; }
+    .btn-logout { background:rgba(255,255,255,0.1); color:#fff; border:1.5px solid rgba(255,255,255,0.2); }
+    .btn-logout:hover { background:rgba(255,255,255,0.2); }
+    .quote-refresh { background:none; border:none; color:rgba(255,255,255,0.6); cursor:pointer; font-size:18px; padding:4px; }
+    .quote-refresh:hover { color:#fff; }
+
+    /* ── PAGE ── */
+    .page-container { max-width:1100px; margin:0 auto; padding:0 20px 40px; }
+    .page-container h1 { font-size:24px; font-weight:700; color:#111827; margin-bottom:20px; }
+
+    /* ── COURSE GRID ── */
+    .course-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+    .course-card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,0.06); cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    .course-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.1); }
+    .domain-tag { display:inline-block; background:#ede9fe; color:#4f46e5; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; margin-bottom:10px; text-transform:uppercase; }
+    .course-card h3 { font-size:16px; font-weight:700; color:#111827; margin-bottom:6px; }
+    .course-card p { color:#6b7280; font-size:13px; line-height:1.5; }
+    .course-author { display:flex; align-items:center; gap:8px; margin-top:14px; }
+    .author-avatar { width:30px; height:30px; border-radius:50%; object-fit:cover; background:#e5e7eb; }
+
+    /* ── COURSE MODAL ── */
+    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:1000; }
+    .modal-box { background:#fff; border-radius:16px; padding:32px; max-width:680px; width:90%; max-height:85vh; overflow-y:auto; position:relative; }
+    .modal-close { position:absolute; top:14px; right:14px; background:none; border:none; font-size:20px; cursor:pointer; color:#9ca3af; }
+
+    /* ── PROGRESS POPUP ── */
+    .progress-popup {
+      position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex;
+      align-items:center; justify-content:center; z-index:2000;
+    }
+    .progress-popup-box {
+      background:#0f172a; border:1px solid rgba(96,165,250,0.2);
+      border-radius:20px; padding:28px; width:92%; max-width:820px;
+      max-height:90vh; overflow-y:auto;
+      box-shadow:0 25px 60px rgba(0,0,0,0.8); color:#e9f2fb;
+    }
+    .popup-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px; }
+    .popup-header h2 { font-size:20px; font-weight:800; color:#fff; }
+    .popup-close-btn { background:rgba(255,255,255,0.08); border:none; color:#9fb0c8; font-size:20px; cursor:pointer; border-radius:8px; padding:4px 10px; }
+    .popup-close-btn:hover { background:rgba(255,255,255,0.15); color:#fff; }
+
+    /* Progress tabs */
+    .prog-tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+    .prog-tab { padding:8px 18px; border-radius:20px; font-size:13px; font-weight:700; border:1.5px solid rgba(96,165,250,0.2); background:transparent; color:#9fb0c8; cursor:pointer; transition:all .2s; }
+    .prog-tab.active { background:#4f46e5; color:#fff; border-color:#4f46e5; }
+
+    /* Stats row */
+    .popup-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:20px; }
+    .popup-stat { background:rgba(255,255,255,0.05); border-radius:12px; padding:14px; text-align:center; }
+    .popup-stat .ps-icon { font-size:20px; margin-bottom:5px; }
+    .popup-stat .ps-val { font-size:24px; font-weight:800; color:#fff; }
+    .popup-stat .ps-lbl { font-size:11px; color:#9fb0c8; margin-top:3px; }
+
+    /* Chart */
+    .chart-section { background:rgba(255,255,255,0.03); border-radius:12px; padding:16px; margin-bottom:16px; }
+    .chart-section h4 { font-size:13px; color:#9fb0c8; margin-bottom:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+    .chart-section canvas { max-height:200px; }
+
+    /* Quiz history table */
+    .quiz-table-wrap { background:rgba(255,255,255,0.03); border-radius:12px; padding:16px; }
+    .quiz-table-wrap h4 { font-size:13px; color:#9fb0c8; margin-bottom:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+    .quiz-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .quiz-table th { color:#9fb0c8; padding:8px 12px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.07); font-weight:600; }
+    .quiz-table td { padding:8px 12px; border-bottom:1px solid rgba(255,255,255,0.04); color:#e9f2fb; }
+    .quiz-table tr:last-child td { border-bottom:none; }
+    .pct-pill { display:inline-block; padding:2px 10px; border-radius:20px; font-size:12px; font-weight:700; }
+    .pct-high   { background:rgba(52,211,153,0.15); color:#34d399; }
+    .pct-medium { background:rgba(251,191,36,0.15);  color:#fbbf24; }
+    .pct-low    { background:rgba(248,113,113,0.15); color:#f87171; }
+
+    /* Range buttons inside popup */
+    .range-btns { display:flex; gap:6px; flex-wrap:wrap; }
+    .range-btn { padding:5px 12px; border-radius:20px; font-size:12px; font-weight:700; border:1.5px solid rgba(165,180,252,0.25); background:transparent; color:#a5b4fc; cursor:pointer; transition:all .2s; }
+    .range-btn.active { background:#4f46e5; color:#fff; border-color:#4f46e5; }
+
+    /* No data */
+    .no-data { text-align:center; padding:30px; color:#9fb0c8; font-size:13px; }
+    .no-data span { font-size:2.5rem; display:block; margin-bottom:8px; }
+
+    /* Quiz result inside course modal */
+    .quiz-result-bar { height:8px; border-radius:10px; background:#e5e7eb; margin:8px 0; overflow:hidden; }
+    .quiz-result-fill { height:100%; border-radius:10px; transition:width .6s; }
+
+    .loading { color:#9ca3af; font-size:14px; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">📚 LearnHub</div>
+    <div class="nav-right">
+      <span id="welcomeMsg" style="font-size:13px;color:#6b7280"></span>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- MOTIVATION BANNER with buttons -->
+    <div class="motivation-banner">
+      <div class="motivation-left">
+        <div class="quote" id="motivationQuote">Loading your daily motivation...</div>
+        <div class="author" id="motivationAuthor"></div>
+      </div>
+      <div class="motivation-right">
+        <button class="quote-refresh" onclick="nextQuote()" title="Next quote">🔄</button>
+        <a href="/focus" class="btn-nav btn-focus-mode">🎯 Focus Mode</a>
+        <button class="btn-nav btn-progress" onclick="openProgress()">📊 My Progress</button>
+        <button class="btn-nav btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- COURSES -->
+    <h1>Available Courses</h1>
+    <div id="courseGrid" class="course-grid">
+      <p class="loading">Loading courses...</p>
+    </div>
+  </div>
+
+  <!-- COURSE DETAIL MODAL -->
+  <div id="courseModal" class="modal-backdrop" style="display:none">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS POPUP -->
+  <div id="progressPopup" class="progress-popup" style="display:none">
+    <div class="progress-popup-box">
+      <div class="popup-header">
+        <h2>📊 My Progress & Analysis</h2>
+        <button class="popup-close-btn" onclick="closeProgress()">✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="prog-tabs">
+        <button class="prog-tab active" onclick="switchTab('focus')">🎯 Focus Analysis</button>
+        <button class="prog-tab" onclick="switchTab('quiz')">📝 Quiz Scores</button>
+        <button class="prog-tab" onclick="switchTab('weekly')">📅 Weekly Progress</button>
+      </div>
+
+      <!-- FOCUS TAB -->
+      <div id="tab-focus">
+        <div class="range-btns" style="margin-bottom:16px">
+          <button class="range-btn active" onclick="loadFocus('today')">Today</button>
+          <button class="range-btn" onclick="loadFocus('yesterday')">Yesterday</button>
+          <button class="range-btn" onclick="loadFocus('week')">This Week</button>
+          <button class="range-btn" onclick="loadFocus('month')">This Month</button>
+        </div>
+        <div class="popup-stats">
+          <div class="popup-stat"><div class="ps-icon">🎯</div><div class="ps-val" id="fAvgScore">--</div><div class="ps-lbl">Avg Focus Score</div></div>
+          <div class="popup-stat"><div class="ps-icon">⏱️</div><div class="ps-val" id="fTotalTime">--</div><div class="ps-lbl">Study Time</div></div>
+          <div class="popup-stat"><div class="ps-icon">📋</div><div class="ps-val" id="fSegments">--</div><div class="ps-lbl">Segments</div></div>
+          <div class="popup-stat"><div class="ps-icon">🔥</div><div class="ps-val" id="fSessions">--</div><div class="ps-lbl">Sessions</div></div>
+        </div>
+        <div class="chart-section">
+          <h4>Focus Score & Study Time</h4>
+          <div class="no-data" id="focusNoData"><span>📈</span>No focus sessions yet. Start a Focus Session!</div>
+          <canvas id="focusChart" style="display:none"></canvas>
+        </div>
+      </div>
+
+      <!-- QUIZ TAB -->
+      <div id="tab-quiz" style="display:none">
+        <div class="popup-stats">
+          <div class="popup-stat"><div class="ps-icon">📝</div><div class="ps-val" id="qTotal">--</div><div class="ps-lbl">Quizzes Taken</div></div>
+          <div class="popup-stat"><div class="ps-icon">🏆</div><div class="ps-val" id="qAvg">--</div><div class="ps-lbl">Avg Score</div></div>
+          <div class="popup-stat"><div class="ps-icon">⭐</div><div class="ps-val" id="qBest">--</div><div class="ps-lbl">Best Score</div></div>
+          <div class="popup-stat"><div class="ps-icon">📈</div><div class="ps-val" id="qImprove">--</div><div class="ps-lbl">Trend</div></div>
+        </div>
+        <div class="chart-section">
+          <h4>Quiz Score History</h4>
+          <div class="no-data" id="quizChartNoData"><span>📝</span>No quiz attempts yet. Take a quiz!</div>
+          <canvas id="quizChart" style="display:none"></canvas>
+        </div>
+        <div class="quiz-table-wrap">
+          <h4>Recent Quiz Attempts</h4>
+          <div class="no-data" id="quizTableNoData"><span>📋</span>Complete a quiz to see your history here!</div>
+          <table class="quiz-table" id="quizTable" style="display:none">
+            <thead><tr><th>Course</th><th>Week</th><th>Score</th><th>Result</th><th>Date</th></tr></thead>
+            <tbody id="quizTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WEEKLY TAB -->
+      <div id="tab-weekly" style="display:none">
+        <div class="popup-stats">
+          <div class="popup-stat"><div class="ps-icon">📅</div><div class="ps-val" id="wWeeks">--</div><div class="ps-lbl">Weeks Active</div></div>
+          <div class="popup-stat"><div class="ps-icon">📈</div><div class="ps-val" id="wBestWeek">--</div><div class="ps-lbl">Best Week Avg</div></div>
+          <div class="popup-stat"><div class="ps-icon">🎯</div><div class="ps-val" id="wConsistency">--</div><div class="ps-lbl">Consistency</div></div>
+        </div>
+        <div class="chart-section">
+          <h4>Weekly Quiz Performance</h4>
+          <div class="no-data" id="weeklyNoData"><span>📅</span>Complete quizzes across multiple weeks to see trends!</div>
+          <canvas id="weeklyChart" style="display:none"></canvas>
+        </div>
+        <!-- Improvement tips -->
+        <div class="quiz-table-wrap" id="tipsBox" style="display:none">
+          <h4>💡 Personalized Tips to Improve</h4>
+          <div id="tipsList" style="padding:4px 0"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/static/js/courses.js"></script>
+</body>
+</html>

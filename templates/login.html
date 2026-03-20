@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – LearnHub</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">📚 LearnHub</div>
+    <h2>Welcome Back</h2>
+
+    <div class="toggle-group">
+      <button id="userBtn" class="toggle-btn active" onclick="setMode(false)">👤 User</button>
+      <button id="adminBtn" class="toggle-btn" onclick="setMode(true)">🔑 Admin</button>
+    </div>
+
+    <div class="profile-icon" id="profileIcon">👤</div>
+
+    <div class="form-group">
+      <label id="emailLabel">Email</label>
+      <input type="email" id="emailInput" placeholder="Enter your email" class="form-input"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-with-icon">
+        <input type="password" id="password" placeholder="Enter your password" class="form-input"/>
+        <button class="eye-btn" id="eyeBtn" onmousedown="showPw()" onmouseup="hidePw()" onmouseleave="hidePw()">👁️</button>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full" id="loginBtn" onclick="doLogin()">Login</button>
+
+    <p class="auth-footer" id="signupLink">Don't have an account? <a href="/signup">Sign Up</a></p>
+  </div>
+
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

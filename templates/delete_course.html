@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Course – LearnHub</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="admin-page">
+  <nav class="navbar">
+    <div class="logo">🔑 Admin Panel</div>
+    <div class="nav-links">
+      <a href="/admin/dashboard" class="btn btn-outline">← Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="page-container" style="max-width:500px;margin:80px auto;text-align:center">
+    <div class="card-box">
+      <div style="font-size:3rem">🗑️</div>
+      <h2>Delete Course</h2>
+      <p id="courseInfo" class="subtitle">Loading course details...</p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px">
+        <button class="btn btn-danger" onclick="confirmDelete()">Yes, Delete</button>
+        <a href="/admin/dashboard" class="btn btn-outline">Cancel</a>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const courseId = {{ course_id }};
+  </script>
+  <script src="/static/js/delete_course.js"></script>
+</body>
+</html>

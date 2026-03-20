@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up – LearnHub</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="auth-page">
+  <div class="auth-card wide">
+    <div class="auth-logo">📚 LearnHub</div>
+    <h2>Create Account</h2>
+
+    <form id="registrationForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="fullName" placeholder="Your full name" class="form-input" required/>
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" name="dob" class="form-input" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="gender-group">
+          <div class="gender-option" data-value="Male" onclick="selectGender(this)">Male</div>
+          <div class="gender-option" data-value="Female" onclick="selectGender(this)">Female</div>
+          <div class="gender-option" data-value="Other" onclick="selectGender(this)">Other</div>
+        </div>
+        <input type="hidden" name="gender" id="genderInput"/>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="you@email.com" class="form-input" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="+91 98765 43210" class="form-input"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" name="address" placeholder="Your address" class="form-input"/>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-with-icon">
+            <input type="password" name="password" id="password" placeholder="Create password" class="form-input" required/>
+            <button type="button" class="eye-btn" onclick="togglePw('password', this)">👁️</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-with-icon">
+            <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm password" class="form-input" required/>
+            <button type="button" class="eye-btn" onclick="togglePw('confirmPassword', this)">👁️</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+    </form>
+
+    <p class="auth-footer">Already have an account? <a href="/login">Login</a></p>
+  </div>
+
+  <script src="/static/js/signup.js"></script>
+</body>
+</html>

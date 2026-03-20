@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Update Course – LearnHub</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="admin-page">
+  <nav class="navbar">
+    <div class="logo">🔑 Admin Panel</div>
+    <div class="nav-links">
+      <a href="/admin/dashboard" class="btn btn-outline">← Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="page-container">
+    <div class="card-box">
+      <h1>✏️ Update Course</h1>
+      <div id="updateForm">
+        <div class="form-group"><label>Course Name</label><input type="text" id="courseName" class="form-input"/></div>
+        <div class="form-group"><label>Author Name</label><input type="text" id="authorName" class="form-input"/></div>
+        <div class="form-group"><label>Domain</label><input type="text" id="domainName" class="form-input"/></div>
+        <div class="form-group"><label>Description</label><textarea id="aboutCourse" class="form-input" rows="3"></textarea></div>
+        <button class="btn btn-primary" onclick="updateCourse()">Save Changes</button>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const courseId = {{ course_id }};
+  </script>
+  <script src="/static/js/update_course.js"></script>
+</body>
+</html>

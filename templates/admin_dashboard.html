@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard – LearnHub</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="admin-page">
+  <nav class="navbar">
+    <div class="logo">🔑 Admin Panel</div>
+    <div class="nav-links">
+      <a href="/" class="btn btn-outline">← Back to Site</a>
+    </div>
+  </nav>
+
+  <div class="page-container">
+    <h1>Course Management</h1>
+
+    <div class="admin-actions">
+      <a href="/admin/add-course" class="btn btn-primary btn-lg">➕ Add New Course</a>
+    </div>
+
+    <div id="courseTable" class="table-wrapper">
+      <p class="loading">Loading courses...</p>
+    </div>
+  </div>
+
+  <script src="/static/js/admin_dashboard.js"></script>
+</body>
+</html>
